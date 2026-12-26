@@ -9,7 +9,9 @@
 //! 4. Local-only (`node == "local"`) slot snapshot, unload, and restore by
 //!    explicit slot name (never `{"all": true}`).
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
+#[cfg(unix)]
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -163,6 +165,7 @@ fn use_nice(nice_level: i32) -> bool {
     }
 }
 
+#[cfg(unix)]
 fn find_in_path(prog: &str) -> Option<PathBuf> {
     let path = std::env::var_os("PATH")?;
     std::env::split_paths(&path)
